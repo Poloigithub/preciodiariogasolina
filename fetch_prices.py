@@ -39,8 +39,7 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
 API_URL = (
-    "https://sedeaplicaciones.minetur.gob.es"
-    "/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"
+    "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/"
 )
 
 CSV_FILE = "precios_carburantes.csv"
@@ -218,7 +217,7 @@ def generate_chart() -> None:
                 arrowprops=dict(arrowstyle="-", color=ep["color"], alpha=0.25, lw=0.6),
             )
 
-    # X-axis tick interval based on date range
+    # X-axis tick interval based on date range (mismas marcas que antes)
     if date_range_days <= 14:
         ax.xaxis.set_major_locator(mdates.DayLocator())
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
@@ -232,9 +231,15 @@ def generate_chart() -> None:
         ax.xaxis.set_major_locator(mdates.MonthLocator())
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%b '%y"))
 
-    fig.autofmt_xdate(rotation=0, ha="center")
+    # Etiquetas rotadas 45° para que no se solapen manteniendo todas las marcas
     ax.tick_params(axis="x", length=0, labelsize=8, colors=FT_SUBTEXT, pad=6)
     ax.tick_params(axis="y", length=0, labelsize=8, colors=FT_SUBTEXT)
+    plt.setp(
+        ax.get_xticklabels(),
+        rotation=45,
+        ha="right",
+        rotation_mode="anchor",
+    )
 
     # FT signature: y-axis labels on the RIGHT
     ax.yaxis.set_label_position("right")
@@ -283,7 +288,7 @@ def generate_chart() -> None:
         transform=fig.transFigure,
     )
 
-    plt.tight_layout(rect=[0, 0.06, 0.80, 0.88])
+    plt.tight_layout(rect=[0, 0.10, 0.80, 0.88])
     plt.savefig(CHART_FILE, dpi=150, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)
     print(f"[Chart] Gráfica guardada en {CHART_FILE}")

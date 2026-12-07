@@ -55,7 +55,7 @@ python fetch_prices.py
 ## Fuente de datos
 
 **MITECO** — Ministerio para la Transición Ecológica y el Reto Demográfico  
-API: `https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/`
+API: `https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/`
 
 ---
 
